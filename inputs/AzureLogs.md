@@ -1,0 +1,1 @@
+## [Azure Resource Logs](https://learn.microsoft.com/en-us/azure/azure-monitor/logs/resource-logs-schema)

@@ -3,25 +3,7 @@
 ## A. Access and Privilege Management
 ### A.1. Access Approval
 - There are procedures (submission, review, approval, logging) for:
-  - requesting new access or existing access using OneIdentity
-    ```
-    All users
-    {
-      id: 8-4-4-4-12 alphanumeric characters
-      displayName: string
-      userPrincipalName: string with @ domain
-      userType: Guest, Member
-      onPremise: boolean
-      identities: array of identity objects
-        {
-          signInType: string
-          issuer: string
-          issuerAssignedId: string
-        }
-      companyName: string
-      creationType: string
-    }
-    ```
+  - requesting new access or existing access using [OneIdentity](../inputs/MicrosoftEntraID.md)
   - temporary access to customer data and applications, in case of customer support or incident handling (Just-In-Time Access, Break-Glass Accounts, Geneva Actions)
   - physical access to production environments (authorized user request, approval, limited time access, logging)
   - access revocation due to termination (24 hrs)
