@@ -2,11 +2,78 @@
 
 ## A. Access and Privilege Management
 ### A.1. Access Approval
-- There are procedures (submission, review, approval, logging) for:
-  - requesting new access or existing access using [OneIdentity](../inputs/MicrosoftEntraID.md)
-  - temporary access to customer data and applications, in case of customer support or incident handling (Just-In-Time Access, Break-Glass Accounts, Geneva Actions)
-  - physical access to production environments (authorized user request, approval, limited time access, logging)
-  - access revocation due to termination (24 hrs)
+#### There are access control requirements for requesting and provisioning user access for accounts and services. 
+1. What are the access control requirements?
+- access be denied by default
+- follow least privilege principle
+- be granted only upon business need
+
+2. What accounts are requested and provisioned?
+- Corporate / Azure-Managed Active Directory (AD) User Accounts
+  - Account request
+    - Identity proofing steps (biometric/liveness verification)
+    - Request is routed to the assigned reviewer
+    - Reviewer validates the request during a live video call prior to approval
+    - Temporary and time restricted credentials must be used within the validity period to complete account creation process and set up a permanent password
+
+  - Provisioning logs
+    ```
+    {
+        HR record:
+        biometric/liveness verification:
+        assigned reviewer:
+        live video call validation:
+        temporary and time restricted credentials:
+    }
+    ```
+
+  - User account
+    ```
+    {
+        id:
+        authentication: {
+            credentials:
+            multi-factor:
+        }
+        authorization: {
+            shared assets: {
+              asset owner:
+              production applications:
+              information resources:
+            }
+            security groups: {
+              security group owner:
+              permissions:
+            }
+            temporary access:
+            physical access: {
+              user request:
+              approval:
+              limited number of hours:
+              system generated log:
+            }
+        }
+    }
+    ```
+
+3. What services are requested and provisioned?
+- Internal supporting services
+  - OneIdentity
+  - Just-In-Time Access
+  - Geneva Actions
+  - Customer Lockbox for Microsoft Azure
+  - Access Monitoring
+  - Datacenter Security Token Service
+  - Datacenter Secrets Management Service
+
+#### Automated mechanisms and manual periodic reviews have been implemented to manage the appropriateness of access granted to information systems. Remediation action is taken, as necessary, based on the review.
+1. How do automated mechanisms work?
+- If an account is inactive for 90 days, it is suspended.
+- If no action is taken after 15 days, it is deleted.
+
+2. How are manual periodic reviews conducted?
+- Individual accounts are reviewed
+- Security groups are reviewed
 
 ### A.2. Privileges
 - Administrative access requires authentication and appropriate credentials.
