@@ -24,3 +24,16 @@
   - Both factors occur within a reasonable time frame
   - Both factors are found for privileged accounts
   - Both factors are not bypassed 
+- Authorization
+  - User is in the authorized group
+  - Terminated users are not authorized
+- Credential validity
+  - Revoked or expired certificates are not given access
+  - Certificates are not shared across hosts
+- Anomalies
+  - Failures then a success on a privileged account
+  - Privileged access from outside the approved admin workstation
+  - Interactive use of non-personal accounts
+  - Password reset by someone authorized
+
+2. Request for new access or modification to existing access are submitted and approved for specific applications or resources
