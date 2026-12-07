@@ -1,0 +1,15 @@
+employee_id,user_id,display_name,user_principal_name,termination_date,access_end_date,hr_processed_date,termination_type,rehire_date
+E1001,U008,Heidi Navarro,heidi@contoso.com,2024-06-05,2024-06-05,2024-06-05,Resignation,
+E1002,U011,Judy Aquino,judy@contoso.com,2024-05-20,2024-05-20,2024-05-20,Termination,
+E1003,U012,Karl Mendoza,karl@contoso.com,2024-06-03,2024-06-03,2024-06-10,Layoff,
+E1004,U013,Leo Garcia,leo@contoso.com,2024-06-07,2024-06-07,2024-06-07,Resignation,
+E1005,U014,Mia Torres,mia@contoso.com,2024-07-01,2024-07-01,2024-06-05,Resignation,
+E1006,U015,Nina Flores,nina@contoso.com,2024-06-10,2024-06-30,2024-06-10,Resignation,
+E1007,U016,Rhea Castillo,rhea@contoso.com,2024-05-15,2024-05-15,2024-05-15,Retirement,
+E1008,U004,Dave Lim,dave@contoso.com,2024-02-29,2024-02-29,2024-02-29,Resignation,2024-05-06
+E1009,U007,Grace Ramos,grace.ramos@contoso.com,2024-06-10,2024-06-10,2024-06-10,Termination,
+E1010,U018,Temp Contractor,temp.contractor@contoso.com,2024-06-01,2024-06-01,2024-06-03,Contract End,
+E1011,U019,Oscar Vendor,oscar.vendor_acme.com#EXT#@contoso.onmicrosoft.com,2024-05-31,2024-05-31,2024-05-31,Contract End,
+E1001,U008,Heidi Navarro,heidi@contoso.com,2024-06-12,2024-06-12,2024-06-12,Resignation,
+E1012,U006,Frank Tan,frank@contoso.com,,,2024-06-08,Resignation,
+E1013,U005,Erin Cruz,erin@contoso.com,12/06/2024,12/06/2024,2024-06-12,Termination,
