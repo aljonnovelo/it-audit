@@ -21,3 +21,12 @@ AUTH = {
     "WRONG_PASSWORD": "wrong_password",
     "ADMIN": "admin"
 }
+
+EMP = {
+    "EMPLOYEE_ID": 0,
+    "USER_ID": 1,
+    "NAME": 2,
+    "PRINCIPAL": 3,
+    "STATE": 7,
+    "ENABLED": "true"
+}

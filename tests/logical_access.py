@@ -1,24 +1,26 @@
 import csv
 from datetime import datetime, timedelta
-from constants import AUTH
+from constants import AUTH, EMP
 
 # DATA PROCESSING
 # Read authentication logs
-try:
-    with open('sample_logs/authentication.csv', mode='r', newline='', encoding='utf-8') as file:
-        reader = csv.reader(file)
-        header = next(reader)  # skip the header row
-        logs = []
-        for row in reader:
-            logs.append(row)
-except FileNotFoundError:
-    print("Error: The file 'sample_logs/authentication.csv' was not found.")
+def open_file(filename):
+    try:
+        with open(filename, mode='r', newline='', encoding='utf-8') as file:
+            reader = csv.reader(file)
+            header = next(reader)  # skip the header row
+            logs = []
+            for row in reader:
+                logs.append(row)
+        return logs
+    except FileNotFoundError:
+        print(f"Error: The file {filename} was not found.")
 
 # DATA CLEANING
 
 # MULTI-FACTOR AUTHENTICATION
-# Log sign in with at least one missing field
-def log_missing_field(logs):
+# List sign in with at least one missing field
+def list_missing_field(logs):
     missing_list = ""
     for log in logs:
         if any(not field for field in log):
@@ -33,8 +35,8 @@ def log_missing_field(logs):
             missing_list += missing_log + "\n"
     return missing_list
 
-# Log certificates and credentials that belong to a different user
-def log_mismatch_identity(logs):
+# List certificates and credentials that belong to a different user
+def list_mismatch_identity(logs):
     mismatch_list = ""
     for log in logs:
         # list logs with mismatch certificates
@@ -52,8 +54,8 @@ def log_mismatch_identity(logs):
             mismatch_list += mismatch_log + "\n"
     return mismatch_list
 
-# Log credentials occuring 60 seconds late after certificate validation
-def log_late_timeframe(logs):
+# List credentials occuring 60 seconds late after certificate validation
+def list_late_timeframe(logs):
     late_lists = ""
     for log in logs:
         # skip missing fields
@@ -67,12 +69,32 @@ def log_late_timeframe(logs):
             late_lists += late_log + "\n"
     return late_lists
 
+# List terminated accounts with access to tools
+def list_terminated_access(terminated, states):
+    terminated_list = ""
+    terminated_id = []
+    # get all terminated employees
+    for employee in terminated:
+        terminated_id.append(employee[EMP["USER_ID"]])
+
+    # check if employee has access
+    for account in states:
+        if account[EMP["STATE"]] == EMP["ENABLED"] and account[EMP["USER_ID"]] in terminated_id:
+            account_info = "USER_ID: " + account[EMP["USER_ID"]] + " | NAME: " + account[EMP["NAME"]] + " | ACCESS: TERMINATED_AUTHORIZED\n"
+            terminated_list += account_info
+    return terminated_list
+
 # RESULT PROCESSING
 # Write results in a log file
 try:
+    auth_logs = open_file("sample_logs/authentication.csv")
+    terminated_users = open_file("sample_logs/hr_termination.csv")
+    accounts_states = open_file("sample_logs/users.csv")
+
     with open("results.log", "w") as f:
-        f.write(log_missing_field(logs))
-        f.write(log_mismatch_identity(logs))
-        f.write(log_late_timeframe(logs))
+        # f.write(list_missing_field(auth_logs))
+        # f.write(list_mismatch_identity(auth_logs))
+        # f.write(list_late_timeframe(auth_logs))
+        f.write(list_terminated_access(terminated_users, accounts_states))
 except FileNotFoundError:
-    print("Error: The file 'sample_logs/authentication.csv' was not found.")
+    print("Error: The file 'sample_logs/results.log' was not found.")

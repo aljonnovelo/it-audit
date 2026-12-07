@@ -1,0 +1,22 @@
+employee_id,user_id,display_name,user_principal_name,user_type,on_premises_system,identities,account_enabled
+E001,U001,Alice Santos,alice@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+E002,U002,Bob Reyes,bob@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+E003,UOO3,Carol Dela Cruz,carol@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+D203,U004,Dave Lim,dave@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+F234,U005,Erin Cruz,erin@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+F254,U006,Frank Tan,frank@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+DEGF,U007,Grace Ramos,grace@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+FT53,U008,Heidi Navarro,heidi@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+FH45,U110,Ivan Bautista,ivan@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+,,Backup Service,svc_backup@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+FR35,U011,Judy Aquino,judy@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,false
+JU67,U012,Karl Mendoza,karl@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,false
+J74F,U013,Leo Garcia,leo@contoso.com,Member,,contoso.onmicrosoft.com,true
+S34E,U014,Mia Torres,mia@contoso.com,Member,,contoso.onmicrosoft.com,true
+SD34,U015,Nina Flores,nina@contoso.com,Member,Active Directory,contoso.onmicrosoft.com,true
+,,Test Admin,test.admin@contoso.com,Member,,contoso.onmicrosoft.com,true
+,,Temp Contractor,temp.contractor@contoso.com,Member,,contoso.onmicrosoft.com,true
+,,Break Glass Admin,breakglass@contoso.com,Member,,contoso.onmicrosoft.com,true
+36DG,U019,Oscar Vendor,oscar.vendor_acme.com#EXT#@contoso.onmicrosoft.com,Guest,,ExternalAzureAD,true
+G786,U111,Pat Consultant,pat.consultant_gmail.com#EXT#@contoso.onmicrosoft.com,Guest,,google.com,true
+H543,U112,Quinn Auditor,quinn.auditor_outlook.com#EXT#@contoso.onmicrosoft.com,Guest,,MicrosoftAccount,false
