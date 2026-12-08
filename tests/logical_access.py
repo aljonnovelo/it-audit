@@ -1,20 +1,5 @@
-import csv
 from datetime import datetime, timedelta
-from constants import AUTH, EMP
-
-# DATA PROCESSING
-# Read authentication logs
-def open_file(filename):
-    try:
-        with open(filename, mode='r', newline='', encoding='utf-8') as file:
-            reader = csv.reader(file)
-            header = next(reader)  # skip the header row
-            logs = []
-            for row in reader:
-                logs.append(row)
-        return logs
-    except FileNotFoundError:
-        print(f"Error: The file {filename} was not found.")
+from tests.constants import AUTH, EMP
 
 # DATA CLEANING
 
@@ -23,7 +8,7 @@ def open_file(filename):
 def list_missing_field(logs):
     missing_list = ""
     for log in logs:
-        if any(not field for field in log):
+        if any(not field for field in log) and log[AUTH["STATUS"]] == AUTH["SUCCESS"]:
             missing_item = log.index('')
             missing_log = "ID: " + log[AUTH["ID"]] + " | USER_ID: " + log[AUTH["USER_ID"]]
 
@@ -83,18 +68,3 @@ def list_terminated_access(terminated, states):
             account_info = "USER_ID: " + account[EMP["USER_ID"]] + " | NAME: " + account[EMP["NAME"]] + " | ACCESS: TERMINATED_AUTHORIZED\n"
             terminated_list += account_info
     return terminated_list
-
-# RESULT PROCESSING
-# Write results in a log file
-try:
-    auth_logs = open_file("sample_logs/authentication.csv")
-    terminated_users = open_file("sample_logs/hr_termination.csv")
-    accounts_states = open_file("sample_logs/users.csv")
-
-    with open("results.log", "w") as f:
-        # f.write(list_missing_field(auth_logs))
-        # f.write(list_mismatch_identity(auth_logs))
-        # f.write(list_late_timeframe(auth_logs))
-        f.write(list_terminated_access(terminated_users, accounts_states))
-except FileNotFoundError:
-    print("Error: The file 'sample_logs/results.log' was not found.")
