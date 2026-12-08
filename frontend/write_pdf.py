@@ -1,6 +1,6 @@
 import csv
 from fpdf import FPDF, FPDFException
-from tests.logical_access import log_missing_field
+from tests.logical_access import list_missing_field
 
 # DATA PROCESSING
 # Read authentication logs
@@ -23,7 +23,7 @@ try:
     pdf.set_font("Helvetica", size=12)
 
     # Write results
-    pdf.multi_cell(0, 10, text=log_missing_field(logs))
+    pdf.multi_cell(0, 10, text=list_missing_field(logs))
     pdf.output("report.pdf")
 except FPDFException as e:
     print(f"FPDF generation error: {e}")
