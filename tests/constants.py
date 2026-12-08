@@ -19,5 +19,16 @@ AUTH = {
     "STATUS": 8,
     "ROLE": 9,
     "WRONG_PASSWORD": "wrong_password",
-    "ADMIN": "admin"
+    "ADMIN": "admin",
+    "SUCCESS": "success"
+}
+
+CONTROL_OBJECTIVE = {
+    "LOGICAL_ACCESS" : {
+        "TITLE": "Logical Access",
+        "DESC": "Sample description",
+        "TESTS": {
+            1: "Test #1 Description",
+        }
+    }
 }

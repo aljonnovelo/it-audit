@@ -1,18 +1,5 @@
-import csv
 from datetime import datetime, timedelta
-from constants import AUTH
-
-# DATA PROCESSING
-# Read authentication logs
-try:
-    with open('sample_logs/authentication.csv', mode='r', newline='', encoding='utf-8') as file:
-        reader = csv.reader(file)
-        header = next(reader)  # skip the header row
-        logs = []
-        for row in reader:
-            logs.append(row)
-except FileNotFoundError:
-    print("Error: The file 'sample_logs/authentication.csv' was not found.")
+from tests.constants import AUTH
 
 # DATA CLEANING
 
@@ -21,7 +8,7 @@ except FileNotFoundError:
 def log_missing_field(logs):
     missing_list = ""
     for log in logs:
-        if any(not field for field in log):
+        if any(not field for field in log) and log[AUTH["STATUS"]] == AUTH["SUCCESS"]:
             missing_item = log.index('')
             missing_log = "ID: " + log[AUTH["ID"]] + " | USER_ID: " + log[AUTH["USER_ID"]]
 
@@ -66,13 +53,3 @@ def log_late_timeframe(logs):
             late_log = "ID: " + log[AUTH["ID"]] + " | USER_ID: " + log[AUTH["USER_ID"]] + " | LATE CREDENTIALS: " + str(elapsed_time.total_seconds()) + " seconds"
             late_lists += late_log + "\n"
     return late_lists
-
-# RESULT PROCESSING
-# Write results in a log file
-try:
-    with open("results.log", "w") as f:
-        f.write(log_missing_field(logs))
-        f.write(log_mismatch_identity(logs))
-        f.write(log_late_timeframe(logs))
-except FileNotFoundError:
-    print("Error: The file 'sample_logs/authentication.csv' was not found.")
