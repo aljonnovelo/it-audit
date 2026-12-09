@@ -1,13 +1,3 @@
-CONTROL_OBJECTIVE = {
-    "LOGICAL_ACCESS" : {
-        "TITLE": "Logical Access",
-        "DESC": "Sample description",
-        "TESTS": {
-            1: "Test #1 Description",
-        }
-    }
-}
-
 AUTH = {
     0: "ID",
     1: "USER_ID",

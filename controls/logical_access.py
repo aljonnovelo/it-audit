@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta
-from tests.constants import AUTH, EMP
+from controls.constants import AUTH, EMP
 
 # DATA CLEANING
 
@@ -7,6 +7,7 @@ from tests.constants import AUTH, EMP
 # List sign in with at least one missing field
 def list_missing_field(logs):
     missing_list = ""
+    missing_count = 0
     for log in logs:
         if any(not field for field in log) and log[AUTH["STATUS"]] == AUTH["SUCCESS"]:
             missing_item = log.index('')
@@ -17,8 +18,14 @@ def list_missing_field(logs):
                 missing_log += " | ROLE: " + log[AUTH["ROLE"]]
 
             missing_log += " | STATUS: " + log[AUTH["STATUS"]] + " | MISSING: " + AUTH[missing_item]
-            missing_list += missing_log + "\n"
-    return missing_list
+            missing_list += missing_log + "<br/>"
+            missing_count += 1
+
+    if missing_count > 0:
+        count_message = f"Exception Noted:<br/>There are {missing_count} successful sign ins with at least one missing field."
+    else:
+        count_message = "No exceptions noted."
+    return {"count": count_message, "list": missing_list}
 
 # List certificates and credentials that belong to a different user
 def list_mismatch_identity(logs):

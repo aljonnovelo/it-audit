@@ -1,0 +1,4 @@
+- Importing functions: Add \_\_init__.py if you want to use functions from a file in a different directory then use "import directory.file"
+- Running imported functions: Use "python3 -m directory.file"
+- Adding list items: Use listname.extend() when merging collections cleaner and faster
+- Overflowing cell text: Use reportlab package instaed of fpdf2 package, tables have splitInRows
