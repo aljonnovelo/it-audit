@@ -1,4 +1,3 @@
-import csv
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph
@@ -8,20 +7,7 @@ from reportlab.lib.enums import TA_LEFT
 from controls.logical_access import list_missing_field
 from frontend.contents import CONTROL_OBJECTIVE
 
-# DATA PROCESSING
-# Read authentication logs
-try:
-    with open('sample_logs/authentication.csv', mode='r', newline='', encoding='utf-8') as file:
-        reader = csv.reader(file)
-        header = next(reader)  # skip the header row
-        logs = []
-        for row in reader:
-            logs.append(row)
-except FileNotFoundError:
-    print("Error: The file 'sample_logs/authentication.csv' was not found.")
-
-# RESULT PROCESSING
-# Write results in a pdf file
+# Create empty file
 doc = SimpleDocTemplate(
     "report.pdf", 
     pagesize = landscape(A4), 
@@ -31,8 +17,10 @@ doc = SimpleDocTemplate(
     bottomMargin=15 * mm
 )
 
+# Initialize formatting
 styles = getSampleStyleSheet()
 
+# Title Style
 title_style = ParagraphStyle(
     'SectionTitle',
     parent=styles['Normal'],
@@ -45,6 +33,7 @@ title_style = ParagraphStyle(
     spaceAfter=6,
 )
 
+# Description Style
 desc_style = ParagraphStyle(
     'SectionDesc',
     parent=styles['Normal'],
@@ -56,6 +45,7 @@ desc_style = ParagraphStyle(
     spaceAfter=12,
 )
 
+# Table Header Style
 header_style = ParagraphStyle(
     'Header', 
     parent=styles['Normal'], 
@@ -64,6 +54,7 @@ header_style = ParagraphStyle(
     textColor=colors.whitesmoke,
     leading=14)
 
+# Table Cell Style
 cell_style = ParagraphStyle(
     'Cell', 
     parent=styles['Normal'], 
@@ -71,28 +62,7 @@ cell_style = ParagraphStyle(
     fontSize=10, 
     leading=12)
 
-access_title = Paragraph(CONTROL_OBJECTIVE['LOGICAL_ACCESS']['title'], title_style)
-access_desc = Paragraph(CONTROL_OBJECTIVE['LOGICAL_ACCESS']['desc'], desc_style)
-
-control_1 = CONTROL_OBJECTIVE['LOGICAL_ACCESS']['CONTROL_1']
-data = [
-    [Paragraph(str(h), header_style) for h in CONTROL_OBJECTIVE['HEADERS']],
-    [
-        Paragraph(str(control_1['id']), cell_style),
-        Paragraph(str(control_1['activity']), cell_style),
-        Paragraph(str(control_1['tests']), cell_style),
-        Paragraph(str(list_missing_field(logs)['count']), cell_style),
-    ],
-]
-
-col_widths = [doc.width * f for f in (0.10, 0.30, 0.40, 0.20)]
-table = Table(
-    data, 
-    col_widths, 
-    repeatRows=1, 
-    splitInRow=1
-)
-
+# Table Color Style
 style = TableStyle([
     ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#2C3E50")),
     ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -101,7 +71,31 @@ style = TableStyle([
     ("BACKGROUND", (0, 1), (-1, -1), colors.HexColor("#ECF0F1")),
     ("GRID", (0, 0), (-1, -1), 1, colors.black),
 ])
-table.setStyle(style)
+col_widths = [doc.width * f for f in (0.10, 0.30, 0.40, 0.20)]
 
-elements = [access_title, access_desc, table]
-doc.build(elements)
+# Controls
+control_1 = CONTROL_OBJECTIVE['LOGICAL_ACCESS']['CONTROL_1']
+access_title = Paragraph(CONTROL_OBJECTIVE['LOGICAL_ACCESS']['title'], title_style)
+access_desc = Paragraph(CONTROL_OBJECTIVE['LOGICAL_ACCESS']['desc'], desc_style)
+
+# Write contents in the pdf
+def create_pdf(logs):
+    data = [
+        [Paragraph(str(h), header_style) for h in CONTROL_OBJECTIVE['HEADERS']],
+        [
+            Paragraph(str(control_1['id']), cell_style),
+            Paragraph(str(control_1['activity']), cell_style),
+            Paragraph(str(control_1['tests']), cell_style),
+            Paragraph(str(list_missing_field(logs)['count']), cell_style),
+        ],
+    ]
+    table = Table(
+        data, 
+        col_widths, 
+        repeatRows=1, 
+        splitInRow=1
+    )
+
+    table.setStyle(style)
+    elements = [access_title, access_desc, table]
+    doc.build(elements)
